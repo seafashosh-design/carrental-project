@@ -1,0 +1,39 @@
+# XAMPP / PHP Project gitignore
+# =============================
+
+# XAMPP specific
+/c/xampp/
+
+# Dependencies
+/vendor/
+/composer/
+
+# Local configuration
+/config.php  # Contains DB credentials - add your own values
+
+# Database dumps (these are large and project-specific)
+/sql/ddl.sql
+/sql/dml.sql
+/sql/reports.sql
+
+# XAMPP control panel state
+/dashboard/
+
+# Browser cache / temporary
+/.tmp/
+
+# Environment files
+/.env
+
+# IDE / editor temporary files
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# Uploaded files (these are in the repo already, but shouldn't be committed again)
+/uploads/
+
+# XAMPP htdocs
+/htdocs/

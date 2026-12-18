@@ -1,0 +1,217 @@
+/* =========================================================
+   Car Rental System - stylesheet
+   Colours live in the variables below; dark mode only changes them.
+   ========================================================= */
+
+/* ---------- colours: light theme (default) ---------- */
+:root {
+  --bg:          #f2f4f3;   /* page background */
+  --surface:     #ffffff;   /* cards, tables */
+  --surface-alt: #f6f8f8;   /* striped rows, chips */
+  --text:        #10242b;
+  --muted:       #5d6f76;
+  --line:        #d9e0e2;
+  --nav:         #10242b;   /* top bar, table headers */
+  --nav-hover:   #1d3a44;
+  --link:        #2b6a9a;
+  --plate:       #f4c430;   /* licence-plate yellow, used for buttons and badges */
+  --plate-text:  #241c00;
+  --good:        #1f7a4d;
+  --bad:         #b3392f;
+  --art-sky:     #e9eff0;   /* background behind the car drawing */
+  --art-road:    #cdd7d9;
+  --msg-ok:      #e6f4ec;
+  --msg-err:     #fbe9e7;
+}
+
+/* ---------- colours: dark theme ---------- */
+[data-theme="dark"] {
+  --bg:          #0c171b;
+  --surface:     #15262c;
+  --surface-alt: #1a2f36;
+  --text:        #e6eef0;
+  --muted:       #9bb0b7;
+  --line:        #2a424a;
+  --nav:         #081115;
+  --nav-hover:   #15262c;
+  --link:        #7fbfe8;
+  --good:        #3cb37a;
+  --bad:         #e8776d;
+  --art-sky:     #1f343b;
+  --art-road:    #2a434b;
+  --msg-ok:      #153326;
+  --msg-err:     #3a1c19;
+}
+
+/* ---------- basics ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+h1, h2, h3, .brand, .plate, .price {
+  font-family: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Segoe UI", sans-serif;
+}
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .6rem; }
+h2 { font-size: 1.25rem; margin: 1.6rem 0 .7rem; }
+a  { color: var(--link); }
+:focus-visible { outline: 3px solid var(--plate); outline-offset: 2px; }
+
+main   { max-width: 1120px; margin: 24px auto 0; padding: 0 16px; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 48px 0 28px; }
+
+/* ---------- top navigation ---------- */
+nav {
+  background: var(--nav);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 10px max(16px, calc((100% - 1120px) / 2));
+}
+nav a { color: #cfdde1; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 15px; }
+nav a:hover { background: var(--nav-hover); color: #fff; }
+nav a.brand { color: #fff; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; padding-left: 0; margin-right: 10px; }
+nav a.brand:hover { background: none; }
+nav .right { margin-left: auto; display: flex; align-items: center; gap: 4px; color: #a9bcc2; font-size: 14px; }
+
+/* light / dark switch */
+.theme-btn { background: transparent; color: #cfdde1; border: 1px solid #3b5660; padding: 5px 12px; font-size: 14px; margin-right: 8px; }
+.theme-btn:hover { background: var(--nav-hover); }
+.when-dark { display: none; }
+[data-theme="dark"] .when-dark  { display: inline; }
+[data-theme="dark"] .when-light { display: none; }
+
+/* licence-plate badge */
+.plate {
+  display: inline-block; background: var(--plate); color: var(--plate-text);
+  border: 2px solid var(--plate-text); border-radius: 5px;
+  padding: 1px 8px; font-size: .85em; font-weight: 700; letter-spacing: .08em; line-height: 1.35; white-space: nowrap;
+}
+nav .brand .plate { font-size: 15px; }
+
+/* round brand icon */
+.brand-icon {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 28px; height: 28px; border-radius: 50%; object-fit: contain; background-color: #fff;
+  color: #fff; font: 700 14px "Bahnschrift", "Segoe UI", sans-serif;
+}
+
+/* ---------- messages ---------- */
+.msg { padding: 11px 14px; border-radius: 8px; margin-bottom: 16px; border-left: 5px solid; }
+.msg.ok  { background: var(--msg-ok);  border-color: var(--good); }
+.msg.err { background: var(--msg-err); border-color: var(--bad); }
+
+/* ---------- forms and buttons ---------- */
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+input, select {
+  width: 100%; margin-top: 4px; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 7px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 15px;
+}
+input:focus, select:focus { outline: none; border-color: var(--plate); box-shadow: 0 0 0 3px rgba(244, 196, 48, .45); }
+
+button {
+  background: var(--nav); color: #fff; border: 0; border-radius: 7px;
+  padding: 10px 18px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+}
+button:hover { background: var(--nav-hover); }
+button.primary { background: var(--plate); color: var(--plate-text); }
+button.primary:hover { background: #ffd24d; }
+button.green { background: var(--good); }
+button.green:hover { filter: brightness(1.1); }
+
+.formgrid, .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end; }
+.row { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+
+/* a small form inside a table cell */
+.inline { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0; }
+.inline input, .inline select { width: auto; margin-top: 0; padding: 6px 8px; font-size: 14px; }
+.inline input[type=number] { width: 96px; }
+.inline button { padding: 7px 12px; font-size: 14px; }
+
+/* ---------- cards, login box ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+.card h2:first-child { margin-top: 0; }
+.auth { max-width: 440px; margin: 30px auto; }
+.auth.wide { max-width: 760px; }
+.auth form > * + * { margin-top: 12px; }
+.auth .formgrid > * + * { margin-top: 0; }
+.hint { font-size: 13px; color: var(--muted); margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* ---------- search banner ---------- */
+.hero { background: var(--nav); color: #fff; border-radius: 14px; padding: 30px 28px 26px; margin-bottom: 22px; }
+.hero h1 { color: #fff; font-size: 2.2rem; }
+.hero p  { margin: 0 0 20px; color: #b9cdd3; max-width: 60ch; }
+.hero form { background: var(--surface); color: var(--text); border-radius: 10x; padding: 16px; }
+details.more { margin-top: 12px; }
+details.more summary { cursor: pointer; color: var(--link); font-weight: 600; font-size: 14px; padding: 4px 0; }
+details.more .row { margin-top: 10px; }
+
+/* ---------- car cards ---------- */
+.result-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+.result-head h2 { margin: 0; }
+.result-head span { color: var(--muted); }
+
+.cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.car  { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.car:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,.15); }
+
+.car .art { position: relative; height: 138px; padding: 18px 24px 0; background: linear-gradient(135deg, var(--art-sky) 0%, var(--art-road) 50%, var(--art-sky) 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; }
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.car .art svg   { display: block; width: 100%; height: auto; margin-top: 14px; position: relative; z-index: 1; }
+.car .art .plate { position: absolute; top: 12px; left: 12px; z-index: 10; }
+.car .art .where { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface); border-radius: 20px; padding: 2px 9px; z-index: 10; }
+
+.car-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; pointer-events: none; }
+
+.car .info { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 14px 16px 16px; }
+.car h3 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+.car h3 small { font-weight: 400; color: var(--muted); font-size: .85em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; font-size: 13px; }
+
+.buy { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; }
+.buy form { margin-top: 8px; }
+.buy button { width: 100%; }
+.price { font-size: 1.5rem; font-weight: 700; }
+.price small { font-size: .9rem; font-weight: 400; color: var(--muted); }
+.total { color: var(--muted); font-size: 13px; }
+
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 30px; text-align: center; color: var(--muted); }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { background: var(--nav); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
+td { padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+tr:nth-child(even) td { background: var(--surface-alt); }
+td:last-child { white-space: normal; }   /* the actions column may wrap */
+
+.stat { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 16px; margin: 0 8px 12px 0; }
+
+/* ---------- status labels ---------- */
+.tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12.5px; font-weight: 600; white-space: nowrap; background: #e4eaec; color: #34484f; }
+.s-active, .s-returned      { background: #dcf1e5; color: #14603a; }
+.s-reserved                 { background: #fff0c2; color: #6c5200; }
+.s-picked_up, .s-rented     { background: #d9e8f5; color: #1d4f78; }
+.s-out_of_service           { background: #f7dcd8; color: #8c2a21; }
+
+/* ---------- car status badge in the middle on top ---------- */
+.car-status-badge {
+  position: absolute;
+  top: 10px; left: 50%; transform: translateX(-50%);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10x;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  h1, .hero h1 { font-size: 1.7rem; }
+  nav .right { margin-left: 0; width: 100%; }
+  .hero { padding: 22px 16px; }
+}
