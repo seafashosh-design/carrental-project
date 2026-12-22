@@ -11,7 +11,6 @@ A complete PHP + MySQL car rental website built as a Database final project. The
 - **Car Search** (`index.php`) - Filter by dates, office, brand, model, body type, color, transmission, fuel type, seats, price, and year
 - **Make Reservations** (`reserve.php`) - Book cars for date ranges with total amount calculation
 - **View Reservations** (`my_reservations.php`) - See all reservations with status and payment info
-- **Cancel Reservations** (`cancel_reservation.php`) - Cancel unpaid reserved bookings
 
 ### Staff Interface
 - **Manage Cars** (`staff_cars.php`) - Add new cars and update status (active/out_of_service)
@@ -73,7 +72,6 @@ A complete PHP + MySQL car rental website built as a Database final project. The
 - `logout.php` - Session termination
 - `reserve.php` - Process car reservations
 - `my_reservations.php` - Customer reservation view
-- `cancel_reservation.php` - Cancel reservations
 - `staff_cars.php` - Manage car inventory
 - `staff_reservations.php` - Staff reservation desk
 - `reports.php` - Four staff reports

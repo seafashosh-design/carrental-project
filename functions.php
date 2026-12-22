@@ -72,8 +72,7 @@ function find_available_cars($db, $pickup, $return, $filters) {
 
         case 'reserved':
             // "Reserved" - show cars that have a reservation with status 'reserved'
-            // The car may be 'active' (no payment yet) or 'rented' (payment made online)
-            // but the reservation is still in 'reserved' state (not yet picked up)
+            // The reservation is still in 'reserved' state (the car has not been picked up yet)
             $sql .= " JOIN Reservation r ON r.plate_id = c.plate_id";
             $sql .= " WHERE r.status = 'reserved'";
             // No car status filter – show all reserved cars regardless of payment status
@@ -135,6 +134,17 @@ function get_car_values($db, $column) {
 }
 
 function add_car($db, $car) {
+    foreach (['plate_id', 'brand', 'model', 'color'] as $field) {
+        if (trim($car[$field] ?? '') === '') throw new Exception('Please fill in all the required fields.');
+    }
+    $year = (int)$car['year'];
+    if ($year < 1990 || $year > (int)date('Y') + 1) throw new Exception('Please enter a valid model year (1990 to ' . ((int)date('Y') + 1) . ').');
+    if ((int)$car['seats'] < 1 || (int)$car['seats'] > 20) throw new Exception('Seats must be between 1 and 20.');
+    if ((float)$car['daily_rate'] <= 0) throw new Exception('The daily rate must be greater than zero.');
+    $offices = $db->prepare("SELECT 1 FROM Office WHERE office_id = ?");
+    $offices->execute([(int)$car['office_id']]);
+    if (!$offices->fetch()) throw new Exception('Please choose a valid office.');
+
     try {
         $db->prepare("INSERT INTO Car (plate_id, brand, model, year, color, body_type, transmission, fuel_type, seats, daily_rate, status, office_id)
                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?)")

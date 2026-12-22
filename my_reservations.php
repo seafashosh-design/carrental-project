@@ -11,7 +11,7 @@ $reservations = get_reservations($db, $_SESSION['user']['customer_id']);
 <?php else: ?>
   <div class="table-wrap">
     <table>
-      <tr><th>#</th><th>Car</th><th>Plate</th><th>Office</th><th>Pickup</th><th>Return</th><th>Status</th><th>Total</th><th>Paid</th><th>Actions</th></tr>
+      <tr><th>#</th><th>Car</th><th>Plate</th><th>Office</th><th>Pickup</th><th>Return</th><th>Status</th><th>Total</th><th>Paid</th></tr>
       <?php foreach ($reservations as $r): ?>
         <tr>
           <td><?= $r['reservation_id'] ?></td>
@@ -23,21 +23,6 @@ $reservations = get_reservations($db, $_SESSION['user']['customer_id']);
           <td><?= status_badge($r['status']) ?></td>
           <td>$<?= number_format($r['total_amount'], 2) ?></td>
           <td>$<?= number_format($r['paid'], 2) ?></td>
-          <td>
-            <?php if ($r['status'] === 'reserved' && $r['paid'] < $r['total_amount']): ?>
-              <div style="display: flex; gap: 6px;">
-                <form method="post" style="display:inline" action="cancel_reservation.php">
-                  <input type="hidden" name="reservation_id" value="<?= $r['reservation_id'] ?>">
-                  <button class="small" type="submit">Cancel</button>
-                </form>
-                <form method="post" style="display:inline" action="record_payment.php">
-                  <input type="hidden" name="reservation_id" value="<?= $r['reservation_id'] ?>">
-                  <input type="hidden" name="amount" value="<?= $r['total_amount'] - $r['paid'] ?>">
-                  <button class="small" type="submit">Pay Online</button>
-                </form>
-              </div>
-            <?php endif; ?>
-          </td>
         </tr>
       <?php endforeach; ?>
     </table>

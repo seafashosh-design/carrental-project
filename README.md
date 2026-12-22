@@ -32,7 +32,6 @@ Simple PHP + MySQL website for XAMPP - Database Final Project
 - **Search** cars by dates, office, and specifications (`index.php`)
 - **Reserve** a car (`reserve.php`)
 - **View** your reservations (`my_reservations.php`)
-- **Cancel** reserved reservations (`cancel_reservation.php`)
 
 ### Staff Features
 - **Manage cars**: add cars and change status (`staff_cars.php`)
@@ -73,7 +72,6 @@ carrental/
 ├── logout.php
 ├── reserve.php
 ├── my_reservations.php
-├── cancel_reservation.php
 ├── reports.php
 ├── staff_cars.php
 ├── staff_reservations.php
